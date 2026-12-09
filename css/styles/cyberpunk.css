@@ -1,5 +1,5 @@
 /* Cyberpunk starter placeholder. Participant 3 can replace or extend these rules. */
-body[data-style="cyberpunk"]{--radius:.15rem;--card-radius:.15rem;--control-radius:.15rem;--card-shadow:0 0 22px color-mix(in srgb,var(--accent) 12%,transparent)}
+body[data-style="cyberpunk"]{--radius:.17rem;--card-radius:.15rem;--control-radius:.15rem;--card-shadow:0 0 22px color-mix(in srgb,var(--accent) 12%,transparent)}
 body[data-style="cyberpunk"] .site-header{border-bottom-color:var(--accent);box-shadow:0 5px 22px color-mix(in srgb,var(--accent) 12%,transparent)}
 body[data-style="cyberpunk"] .mock{border-radius:0;clip-path:polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
 body[data-style="cyberpunk"] .mock-kicker{color:var(--accent)}
