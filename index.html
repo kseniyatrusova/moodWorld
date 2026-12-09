@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18151d">
+  <meta name="description" content="Интерактивный конструктор брендбука moodWorld">
+  <title>moodWorld — конструктор брендбука</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/styles/gothic.css">
+  <link rel="stylesheet" href="css/styles/neo.css">
+  <link rel="stylesheet" href="css/styles/cyberpunk.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-style="gothic">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="moodWorld — наверх">mood<span>World</span></a>
+    <nav aria-label="Основная навигация">
+      <a href="#brief">Бриф</a><a href="#builder">Конструктор</a><a href="#mockups">Макеты</a><a href="#brandbook">Брендбук</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ СТИЛЯ</p>
+        <h1 id="hero-title"><span data-bind="name">moodWorld</span></h1>
+        <p class="hero-slogan" data-bind="slogan">Выходим за привычные рамки</p>
+        <p class="hero-description">Один бренд — множество визуальных миров. Выберите направление и соберите его оформление.</p>
+        <a class="button" href="#builder">Создать свой стиль <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>mW</span><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="section" id="brief" aria-labelledby="brief-title">
+      <p class="eyebrow">01 / ИДЕЯ</p>
+      <h2 id="brief-title">Сначала — смысл</h2>
+      <p class="section-intro">Знакомьтесь с moodWorld или измените бриф под свой проект.</p>
+      <div class="brief-layout">
+        <div class="brief-note"><span class="brief-mark" aria-hidden="true">MW</span><p>Эстетика может менять настроение продукта. Здесь можно исследовать разные направления и найти своё.</p></div>
+        <form id="brief-form" class="form-card" autocomplete="on">
+          <label>Название бренда<input name="name" maxlength="50" required></label>
+          <label>Слоган<input name="slogan" maxlength="100" required></label>
+          <label>Сфера бренда<textarea name="sphere" rows="2" maxlength="220" required></textarea></label>
+          <label>Цель бренда<textarea name="goal" rows="2" maxlength="220" required></textarea></label>
+          <label>Аудитория<input name="audience" maxlength="180" required></label>
+          <label>Характер бренда<input name="character" maxlength="150" required></label>
+          <p class="form-hint">Заполните бриф и нажмите кнопку, чтобы применить изменения к макетам.</p>
+          <button class="button" type="submit">Применить бриф</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section builder-section" id="builder" aria-labelledby="builder-title">
+      <p class="eyebrow">02 / КОНСТРУКТОР</p>
+      <h2 id="builder-title">Выберите свой мир</h2>
+      <p class="section-intro">Каждая стилистика предлагает собственные палитры, шрифты и композиции.</p>
+      <div class="builder-layout">
+        <form id="builder-form" class="form-card controls">
+          <fieldset>
+            <legend>1. Стилистика</legend>
+            <label>Направление<select name="style" id="style-select"></select></label>
+          </fieldset>
+          <fieldset>
+            <legend>2. Цвет</legend>
+            <label>Палитра<select name="palette" id="palette-select"></select></label>
+            <div id="palette-swatches" class="palette-swatches" aria-label="Цвета выбранной палитры"></div>
+          </fieldset>
+          <fieldset>
+            <legend>3. Типографика</legend>
+            <label>Шрифт заголовка<select name="headingFont" id="heading-font-select"></select></label>
+            <label>Основной шрифт<select name="bodyFont" id="body-font-select"></select></label>
+            <label>Текст для пробы<input name="previewText" maxlength="120"></label>
+            <label>Размер заголовков <output id="size-output" for="font-size">100%</output><input id="font-size" name="fontSize" type="range" min="80" max="130" step="5"></label>
+            <label>Насыщенность заголовков <output id="weight-output" for="font-weight">700</output><input id="font-weight" name="fontWeight" type="range" min="400" max="900" step="100"></label>
+            <p class="type-sample" id="type-sample" aria-live="polite"></p>
+          </fieldset>
+          <fieldset>
+            <legend>4. Композиция</legend>
+            <label>Вариант<select name="layout" id="layout-select"></select></label>
+          </fieldset>
+          <p id="save-status" class="status" role="status" aria-live="polite">Демо-настройки готовы.</p>
+          <p class="privacy-note">Черновик хранится только в этом браузере и не передаётся по ссылке.</p>
+          <button class="button button-secondary" type="button" id="reset-button">Сбросить к демо</button>
+        </form>
+
+        <div class="preview-column">
+          <div class="preview-heading"><div><p class="eyebrow">ПРЕДПРОСМОТР</p><h3>Так выглядит ваш выбор</h3></div><span class="style-badge" id="style-badge">Готика</span></div>
+          <div class="mockups" id="mockup-previews">
+            <article class="mock poster" id="poster-preview" aria-label="Предпросмотр постера">
+              <div class="mock-top"><span class="mock-label">ПОСТЕР · A3</span><span class="mock-mark" data-bind-initial>m</span></div>
+              <div class="mock-copy"><p class="mock-kicker">ИССЛЕДУЙ СВОЙ МИР</p><h3 data-bind="name">moodWorld</h3><p data-bind="slogan">Выходим за привычные рамки</p></div>
+              <div class="mock-bottom"><span data-bind="sphere">Эстетика для разных продуктов</span><span class="mock-orbit" aria-hidden="true">✳</span></div>
+            </article>
+            <article class="mock social-card" id="social-preview" aria-label="Предпросмотр карточки для соцсетей">
+              <div class="social-top"><span class="mock-label">MOOD / 01</span><span class="social-symbol" aria-hidden="true">✳</span></div>
+              <div class="mock-copy"><p class="mock-kicker">НОВОЕ НАСТРОЕНИЕ</p><h3 data-bind="name">moodWorld</h3><p data-bind="slogan">Выходим за привычные рамки</p></div>
+              <div class="social-bottom"><span data-bind="audience">Творческие молодые люди</span><span>↗</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mockups" aria-labelledby="mockups-title">
+      <p class="eyebrow">03 / ПРИМЕНЕНИЕ</p>
+      <h2 id="mockups-title">Стиль в разных форматах</h2>
+      <p class="section-intro">Оба макета обновляются вместе с настройками конструктора.</p>
+      <div class="mockups mockups-large">
+        <article class="mock poster" id="poster-detail" aria-label="Постер бренда">
+          <div class="mock-top"><span class="mock-label">ПОСТЕР · A3</span><span class="mock-mark" data-bind-initial>m</span></div>
+          <div class="mock-copy"><p class="mock-kicker">ИССЛЕДУЙ СВОЙ МИР</p><h3 data-bind="name">moodWorld</h3><p data-bind="slogan">Выходим за привычные рамки</p></div>
+          <div class="mock-bottom"><span data-bind="sphere">Эстетика для разных продуктов</span><span class="mock-orbit" aria-hidden="true">✳</span></div>
+        </article>
+        <article class="mock social-card" id="social-detail" aria-label="Карточка бренда для соцсетей">
+          <div class="social-top"><span class="mock-label">MOOD / 01</span><span class="social-symbol" aria-hidden="true">✳</span></div>
+          <div class="mock-copy"><p class="mock-kicker">НОВОЕ НАСТРОЕНИЕ</p><h3 data-bind="name">moodWorld</h3><p data-bind="slogan">Выходим за привычные рамки</p></div>
+          <div class="social-bottom"><span data-bind="audience">Творческие молодые люди</span><span>↗</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section brandbook-section" id="brandbook" aria-labelledby="brandbook-title">
+      <p class="eyebrow">04 / ИТОГ</p>
+      <div class="brandbook-heading"><div><h2 id="brandbook-title">Ваш брендбук</h2><p class="section-intro">Собранный образ бренда — готов к печати.</p></div><button class="button" type="button" id="print-button">Печать / PDF</button></div>
+      <div class="brandbook-content">
+        <article class="book-cover"><p class="eyebrow">VISUAL IDENTITY / 01</p><h3 data-bind="name">moodWorld</h3><p data-bind="slogan">Выходим за привычные рамки</p><span class="cover-mark" data-bind-initial>m</span></article>
+        <div class="brandbook-facts">
+          <article><h3>Суть бренда</h3><p><b>Сфера</b><br><span data-bind="sphere"></span></p><p><b>Цель</b><br><span data-bind="goal"></span></p></article>
+          <article><h3>Для кого и какой</h3><p><b>Аудитория</b><br><span data-bind="audience"></span></p><p><b>Характер</b><br><span data-bind="character"></span></p></article>
+          <article><h3>Выбранный стиль</h3><p><b>Стилистика</b><br><span data-selection="style"></span></p><p><b>Палитра</b><br><span data-selection="palette"></span></p><p><b>Шрифты</b><br><span data-selection="fonts"></span></p><p><b>Композиция</b><br><span data-selection="layout"></span></p></article>
+        </div>
+        <div class="mockups book-mockups">
+          <article class="mock poster" id="book-poster" aria-label="Постер в брендбуке">
+            <div class="mock-top"><span class="mock-label">ПОСТЕР · A3</span><span class="mock-mark" data-bind-initial>m</span></div><div class="mock-copy"><p class="mock-kicker">ИССЛЕДУЙ СВОЙ МИР</p><h3 data-bind="name">moodWorld</h3><p data-bind="slogan">Выходим за привычные рамки</p></div><div class="mock-bottom"><span data-bind="sphere">Эстетика для разных продуктов</span><span class="mock-orbit" aria-hidden="true">✳</span></div>
+          </article>
+          <article class="mock social-card" id="book-social" aria-label="Карточка для соцсетей в брендбуке">
+            <div class="social-top"><span class="mock-label">MOOD / 01</span><span class="social-symbol" aria-hidden="true">✳</span></div><div class="mock-copy"><p class="mock-kicker">НОВОЕ НАСТРОЕНИЕ</p><h3 data-bind="name">moodWorld</h3><p data-bind="slogan">Выходим за привычные рамки</p></div><div class="social-bottom"><span data-bind="audience">Творческие молодые люди</span><span>↗</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="#top">mood<span>World</span></a><p>Демо-конструктор брендбука · Данные хранятся локально в вашем браузере</p><button type="button" class="text-button" id="footer-reset">Сбросить демо</button></footer>
+</body>
+</html>

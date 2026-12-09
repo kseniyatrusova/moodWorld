@@ -1,0 +1,20 @@
+/* Neomorphism starter placeholder. Participant 2 can replace or extend these rules. */
+body[data-style="neo"]{--radius:1.5rem;--card-radius:1.5rem;--control-radius:1rem;--shadow-a:rgba(71,78,104,.16);--card-shadow:9px 9px 20px rgba(71,78,104,.16),-9px -9px 20px rgba(255,255,255,.78)}
+body[data-style="neo"] .form-card,body[data-style="neo"] .mock,body[data-style="neo"] .brandbook-facts article{border-color:transparent}
+body[data-style="neo"] .hero-art{border:0;box-shadow:10px 10px 24px rgba(71,78,104,.15),-10px -10px 24px rgba(255,255,255,.82)}
+body[data-style="neo"] .form-card input,body[data-style="neo"] .form-card select,body[data-style="neo"] .form-card textarea{box-shadow:inset 4px 4px 8px rgba(71,78,104,.14),inset -4px -4px 8px rgba(255,255,255,.8)}
+
+/* Neomorphism needs its relief in print too; the shared print rules are flatter. */
+@media print{
+  body[data-style="neo"] .book-cover,
+  body[data-style="neo"] .brandbook-facts article,
+  body[data-style="neo"] .mock{
+    background:var(--surface)!important;
+    border:0!important;
+    border-radius:var(--card-radius)!important;
+    box-shadow:8px 8px 16px rgba(71,78,104,.2),-8px -8px 16px rgba(255,255,255,.9)!important;
+  }
+  body[data-style="neo"] .book-cover{background:var(--surface-2)!important}
+  body[data-style="neo"] .social-card{background:var(--surface-2)!important}
+  body[data-style="neo"] .cover-mark{opacity:.14!important}
+}
