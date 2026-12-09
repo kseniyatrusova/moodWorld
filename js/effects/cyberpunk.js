@@ -25,7 +25,43 @@ const layoutLabels = {
 let form;
 let observer;
 let nameObserver;
+let faviconLink;
+let faviconWasCreated = false;
+let previousFavicon = null;
 let cleanups = [];
+
+function enableCyberpunkFavicon() {
+  faviconLink = document.querySelector("link[rel~='icon']");
+  faviconWasCreated = !faviconLink;
+  if (!faviconLink) {
+    faviconLink = document.createElement("link");
+    faviconLink.rel = "icon";
+    document.head.append(faviconLink);
+  } else {
+    previousFavicon = {
+      href: faviconLink.getAttribute("href"),
+      type: faviconLink.getAttribute("type")
+    };
+  }
+
+  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#02050b" d="M10 2h52v52L54 62H2V10z"/><path fill="none" stroke="#00efff" stroke-width="2" d="M10 4h50v49L53 60H4V10z"/><ellipse cx="32" cy="32" rx="22" ry="11" fill="none" stroke="#ff00d4" stroke-width="1.5" transform="rotate(-35 32 32)"/><ellipse cx="32" cy="32" rx="22" ry="11" fill="none" stroke="#00efff" stroke-width="1.5" transform="rotate(35 32 32)"/><text x="32" y="39" fill="#f5f4ff" font-family="Arial,sans-serif" font-size="19" font-weight="900" text-anchor="middle">MW</text><circle cx="52" cy="14" r="2.5" fill="#CCFF6E"/></svg>`;
+  faviconLink.type = "image/svg+xml";
+  faviconLink.href = `data:image/svg+xml,${encodeURIComponent(icon)}`;
+}
+
+function disableCyberpunkFavicon() {
+  if (faviconWasCreated) {
+    faviconLink?.remove();
+  } else if (faviconLink && previousFavicon) {
+    if (previousFavicon.href === null) faviconLink.removeAttribute("href");
+    else faviconLink.setAttribute("href", previousFavicon.href);
+    if (previousFavicon.type === null) faviconLink.removeAttribute("type");
+    else faviconLink.setAttribute("type", previousFavicon.type);
+  }
+  faviconLink = undefined;
+  faviconWasCreated = false;
+  previousFavicon = null;
+}
 
 function splitCamelCaseName(title) {
   if (!title || title.querySelector("br")) return;
@@ -138,6 +174,7 @@ export function activate() {
   form = document.getElementById("builder-form");
   if (!form) return;
 
+  enableCyberpunkFavicon();
   observeBrandNames();
 
   const onChange = () => syncCyberpunkControls();
@@ -170,6 +207,7 @@ export function activate() {
 }
 
 export function deactivate() {
+  disableCyberpunkFavicon();
   observer?.disconnect();
   observer = undefined;
   nameObserver?.disconnect();
