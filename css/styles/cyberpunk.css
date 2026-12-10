@@ -1,5 +1,402 @@
-/* Cyberpunk starter placeholder. Participant 3 can replace or extend these rules. */
-body[data-style="cyberpunk"]{--radius:.15rem;--card-radius:.15rem;--control-radius:.15rem;--card-shadow:0 0 22px color-mix(in srgb,var(--accent) 12%,transparent)}
-body[data-style="cyberpunk"] .site-header{border-bottom-color:var(--accent);box-shadow:0 5px 22px color-mix(in srgb,var(--accent) 12%,transparent)}
-body[data-style="cyberpunk"] .mock{border-radius:0;clip-path:polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
-body[data-style="cyberpunk"] .mock-kicker{color:var(--accent)}
+/* moodWorld / Cyberpunk direction
+   Owned theme file: cyberpunk visual system, typography, palettes and motion. */
+
+@font-face{
+  font-family:"Zenter SP Demo";
+  src:url("../../assets/fonts/cyberpunk/ZenterSPDemo-Black.otf") format("opentype");
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+}
+@font-face{
+  font-family:"ST Norilsk";
+  src:url("../../assets/fonts/cyberpunk/ST_Norilsk-Regular.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400 900;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Zvezda NHZDN";
+  src:url("../../assets/fonts/cyberpunk/Zvezda-NHZDN-Bold-Italic.ttf") format("truetype");
+  font-style:italic;
+  font-weight:700 900;
+  font-display:swap;
+}
+
+body[data-style="cyberpunk"]{
+  --page:#01030a;
+  --surface:#050812;
+  --surface-2:#090f1b;
+  --text:#f4f8ff;
+  --muted:#b8c8dc;
+  --accent:#ff00d4;
+  --accent-2:#00efff;
+  --accent-text:#020208;
+  --line:#14566b;
+  --radius:.15rem;
+  --card-radius:.15rem;
+  --control-radius:.12rem;
+  --card-shadow:0 0 24px color-mix(in srgb,var(--accent-2) 13%,transparent);
+  --heading-font:"Zenter SP Demo","Arial Black",sans-serif;
+  --body-font:"Segoe UI",Arial,sans-serif;
+  background-image:
+    radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 34rem),
+    linear-gradient(color-mix(in srgb,var(--accent-2) 7%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--accent-2) 7%,transparent) 1px,transparent 1px);
+  background-size:auto,48px 48px,48px 48px;
+}
+
+/* The JS theme adapter maps the existing shared palette/font IDs to this theme. */
+body[data-style="cyberpunk"][data-cyber-palette="signal"]{
+  --page:#01030a;--surface:#050812;--surface-2:#0a1120;--text:#f5f4ff;--muted:#b8c8dc;
+  --accent:#ff00d4;--accent-2:#00efff;--accent-text:#020208;--line:#14566b;
+}
+body[data-style="cyberpunk"][data-cyber-palette="afterglow"]{
+  --page:#010405;--surface:#060c10;--surface-2:#0c171d;--text:#f9fff2;--muted:#bfd0d0;
+  --accent:#fff000;--accent-2:#00eaff;--accent-text:#050700;--line:#26616d;
+}
+body[data-style="cyberpunk"][data-cyber-palette="ultraviolet"]{
+  --page:#000301;--surface:#040805;--surface-2:#0a120b;--text:#f3ffe9;--muted:#bdd3b8;
+  --accent:#c8ff00;--accent-2:#00ff9d;--accent-text:#020600;--line:#3d782a;
+}
+
+body[data-style="cyberpunk"][data-cyber-heading="cyber-grid"]{--heading-font:"Zenter SP Demo","Arial Black",sans-serif}
+body[data-style="cyberpunk"][data-cyber-heading="cyber-terminal"]{--heading-font:"ST Norilsk","Arial",sans-serif}
+body[data-style="cyberpunk"][data-cyber-heading="cyber-signal"]{--heading-font:"Zvezda NHZDN","Arial",sans-serif}
+body[data-style="cyberpunk"][data-cyber-body="cyber-readable"]{--body-font:"Segoe UI",Arial,sans-serif}
+body[data-style="cyberpunk"][data-cyber-body="cyber-mono"]{--body-font:Verdana,"Segoe UI",sans-serif}
+body[data-style="cyberpunk"]{--cyber-heading-opacity:1}
+body[data-style="cyberpunk"][data-cyber-heading="cyber-signal"] h1,
+body[data-style="cyberpunk"][data-cyber-heading="cyber-signal"] h2,
+body[data-style="cyberpunk"][data-cyber-heading="cyber-signal"] h3,
+body[data-style="cyberpunk"][data-cyber-heading="cyber-signal"] .wordmark{font-style:italic}
+body[data-style="cyberpunk"] #type-sample{font-family:var(--heading-font)!important}
+body[data-style="cyberpunk"] .hero h1,
+body[data-style="cyberpunk"] .hero-slogan,
+body[data-style="cyberpunk"] h2,
+body[data-style="cyberpunk"] .mock-copy h3,
+body[data-style="cyberpunk"] .book-cover h3,
+body[data-style="cyberpunk"] .brandbook-facts h3,
+body[data-style="cyberpunk"] .preview-heading h3,
+body[data-style="cyberpunk"] .wordmark,
+body[data-style="cyberpunk"] #type-sample{
+  opacity:var(--cyber-heading-opacity,1);
+  font-weight:800!important;
+}
+body[data-style="cyberpunk"] #type-sample{font-weight:800!important}
+
+body[data-style="cyberpunk"] .site-header{
+  border-bottom:1px solid var(--accent-2);
+  box-shadow:0 5px 24px color-mix(in srgb,var(--accent-2) 16%,transparent);
+}
+body[data-style="cyberpunk"] .wordmark,
+body[data-style="cyberpunk"] h1,
+body[data-style="cyberpunk"] h2,
+body[data-style="cyberpunk"] h3,
+body[data-style="cyberpunk"] legend{
+  font-family:var(--heading-font);
+  text-shadow:0 0 18px color-mix(in srgb,var(--accent) 28%,transparent);
+}
+body[data-style="cyberpunk"] .hero h1,
+body[data-style="cyberpunk"] .book-cover h3,
+body[data-style="cyberpunk"] .mock-copy h3{letter-spacing:.015em}
+body[data-style="cyberpunk"] .eyebrow,
+body[data-style="cyberpunk"] .mock-kicker{color:var(--accent-2)}
+body[data-style="cyberpunk"] .hero-art{
+  border:1px solid var(--accent-2);
+  box-shadow:0 0 20px color-mix(in srgb,var(--accent-2) 35%,transparent),inset 0 0 24px color-mix(in srgb,var(--accent) 13%,transparent);
+  animation:cyber-orbit-pulse 5s ease-in-out infinite alternate;
+}
+body[data-style="cyberpunk"] .hero-art i{border-color:var(--accent)}
+
+/* Angular panels and neon edge treatment. */
+body[data-style="cyberpunk"] .form-card,
+body[data-style="cyberpunk"] .brief-note,
+body[data-style="cyberpunk"] .book-cover,
+body[data-style="cyberpunk"] .brandbook-facts article{
+  border-color:color-mix(in srgb,var(--accent-2) 65%,var(--line));
+  border-radius:0;
+  box-shadow:var(--card-shadow);
+  clip-path:polygon(0 14px,14px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);
+}
+body[data-style="cyberpunk"] .form-card{background:color-mix(in srgb,var(--surface) 94%,var(--accent-2))}
+body[data-style="cyberpunk"] .form-card input,
+body[data-style="cyberpunk"] .form-card select,
+body[data-style="cyberpunk"] .form-card textarea{
+  border-color:color-mix(in srgb,var(--accent-2) 48%,var(--line));
+  border-radius:0;
+  box-shadow:inset 0 0 14px color-mix(in srgb,var(--accent-2) 8%,transparent);
+}
+body[data-style="cyberpunk"] .button{
+  border-radius:0;
+  background:var(--accent);
+  box-shadow:0 0 18px color-mix(in srgb,var(--accent) 38%,transparent);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+body[data-style="cyberpunk"] .button-secondary{background:transparent;color:var(--accent-2);border-color:var(--accent-2)}
+
+body[data-style="cyberpunk"] .mock{
+  --radius:0;
+  border:1px solid color-mix(in srgb,var(--accent-2) 62%,var(--line));
+  border-radius:0;
+  background-color:var(--surface);
+  background-image:radial-gradient(circle at var(--glow-x,88%) var(--glow-y,8%),color-mix(in srgb,var(--accent-2) 18%,transparent),transparent 42%);
+  box-shadow:0 0 22px color-mix(in srgb,var(--accent-2) 12%,transparent);
+  clip-path:polygon(0 14px,14px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+}
+body[data-style="cyberpunk"] .social-card{background-color:var(--surface-2)}
+body[data-style="cyberpunk"] .mock::before{
+  content:"";position:absolute;z-index:0;top:0;right:1.5rem;width:5.5rem;height:7px;
+  background:repeating-linear-gradient(115deg,var(--accent) 0 8px,transparent 8px 13px);
+  filter:drop-shadow(0 0 5px var(--accent));opacity:.9;
+}
+body[data-style="cyberpunk"] .mock::after{
+  content:"";position:absolute;z-index:0;inset:-35% 0 auto;height:26%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent-2) 10%,transparent),transparent);
+  animation:cyber-scan 7s linear infinite;
+}
+body[data-style="cyberpunk"] .mock-top,
+body[data-style="cyberpunk"] .mock-copy,
+body[data-style="cyberpunk"] .mock-bottom,
+body[data-style="cyberpunk"] .social-top,
+body[data-style="cyberpunk"] .social-bottom{z-index:1}
+body[data-style="cyberpunk"] .mock-mark,
+body[data-style="cyberpunk"] .mock-orbit,
+body[data-style="cyberpunk"] .social-symbol{color:var(--accent);text-shadow:0 0 12px var(--accent)}
+body[data-style="cyberpunk"] .mock-label{color:var(--accent-2)}
+body[data-style="cyberpunk"] .mock-copy p:last-child{font-family:var(--body-font)}
+body[data-style="cyberpunk"] .mock-copy h3{font-family:var(--heading-font)}
+
+/* Distinct compositions use the shared layout IDs, without changing common JS. */
+body[data-style="cyberpunk"] .mockups[data-layout="transmission"] .poster .mock-copy{margin-top:auto;padding-bottom:8%}
+body[data-style="cyberpunk"] .mockups[data-layout="transmission"] .poster .mock-bottom{border-top:1px solid var(--accent-2);padding-top:.8rem}
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .mock-copy{margin:auto 0}
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .mock{background-image:linear-gradient(90deg,transparent 49.5%,color-mix(in srgb,var(--accent-2) 13%,transparent) 50%,transparent 50.5%),radial-gradient(circle at var(--glow-x,88%) var(--glow-y,8%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 48%)}
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .social-card{background-color:var(--surface-2)}
+
+/* Recolor the shared swatch elements to match the theme palettes. */
+body[data-style="cyberpunk"][data-cyber-palette="signal"] #palette-swatches .swatch:nth-child(1){background:#01030a!important}
+body[data-style="cyberpunk"][data-cyber-palette="signal"] #palette-swatches .swatch:nth-child(2){background:#f5f4ff!important}
+body[data-style="cyberpunk"][data-cyber-palette="signal"] #palette-swatches .swatch:nth-child(3){background:#ff00d4!important}
+body[data-style="cyberpunk"][data-cyber-palette="afterglow"] #palette-swatches .swatch:nth-child(1){background:#010405!important}
+body[data-style="cyberpunk"][data-cyber-palette="afterglow"] #palette-swatches .swatch:nth-child(2){background:#fff000!important}
+body[data-style="cyberpunk"][data-cyber-palette="afterglow"] #palette-swatches .swatch:nth-child(3){background:#00eaff!important}
+body[data-style="cyberpunk"][data-cyber-palette="ultraviolet"] #palette-swatches .swatch:nth-child(1){background:#000301!important}
+body[data-style="cyberpunk"][data-cyber-palette="ultraviolet"] #palette-swatches .swatch:nth-child(2){background:#efffe8!important}
+body[data-style="cyberpunk"][data-cyber-palette="ultraviolet"] #palette-swatches .swatch:nth-child(3){background:#c8ff00!important}
+
+/* Final overrides for the Norilsk banner and the neon material treatment. */
+body[data-style="cyberpunk"][data-cyber-palette="ultraviolet"] #palette-swatches .swatch:nth-child(3){background:#CCFF6E!important}
+body[data-style="cyberpunk"][data-cyber-heading="cyber-terminal"] .hero h1{font-size:clamp(3rem,9vw,8rem);letter-spacing:-.045em}
+body[data-style="cyberpunk"] .hero h1 [data-bind="name"]{display:block;white-space:nowrap;animation:none!important;transition:none!important}
+body[data-style="cyberpunk"] .form-card,
+body[data-style="cyberpunk"] .brief-note,
+body[data-style="cyberpunk"] .book-cover,
+body[data-style="cyberpunk"] .brandbook-facts article,
+body[data-style="cyberpunk"] .mock{
+  background-color:color-mix(in srgb,var(--surface) 72%,transparent);
+  border-color:color-mix(in srgb,var(--accent-2) 82%,transparent);
+  box-shadow:0 0 8px color-mix(in srgb,var(--accent-2) 42%,transparent),0 0 24px color-mix(in srgb,var(--accent-2) 20%,transparent),inset 0 0 20px color-mix(in srgb,var(--accent) 7%,transparent);
+}
+body[data-style="cyberpunk"] .mock:hover,
+body[data-style="cyberpunk"] .form-card:focus-within{border-color:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 50%,transparent),0 0 32px color-mix(in srgb,var(--accent-2) 30%,transparent),inset 0 0 24px color-mix(in srgb,var(--accent-2) 10%,transparent)}
+@media(prefers-reduced-motion:reduce){body[data-style="cyberpunk"] .hero h1 [data-bind="name"]{animation:none!important}}
+
+@keyframes cyber-scan{0%{transform:translateY(0);opacity:0}12%{opacity:.85}88%{opacity:.55}100%{transform:translateY(560%);opacity:0}}
+@keyframes cyber-orbit-pulse{from{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--accent-2) 35%,transparent))}to{filter:drop-shadow(0 0 15px color-mix(in srgb,var(--accent) 48%,transparent))}}
+
+@media(prefers-reduced-motion:reduce){
+  body[data-style="cyberpunk"] .mock::after,
+  body[data-style="cyberpunk"] .hero-art{animation:none!important}
+}
+
+@media print{
+  body[data-style="cyberpunk"] .mock::after{display:none}
+  body[data-style="cyberpunk"] .mock::before{opacity:1}
+  body[data-style="cyberpunk"] .form-card,
+  body[data-style="cyberpunk"] .brief-note,
+  body[data-style="cyberpunk"] .book-cover,
+  body[data-style="cyberpunk"] .brandbook-facts article,
+  body[data-style="cyberpunk"] .mock{clip-path:none}
+}
+
+/* ST Norilsk has unusually wide glyphs: keep each part of the camel-case
+   word on its own line instead of letting the final letters wrap again. */
+body[data-style="cyberpunk"][data-cyber-heading="cyber-terminal"] .hero h1{
+  font-size:clamp(3rem,9vw,8rem);
+  letter-spacing:-.045em;
+}
+body[data-style="cyberpunk"] .hero h1 [data-bind="name"]{
+  display:block;
+  white-space:nowrap;
+}
+
+/* Cleaner, brighter toxic-lime palette and translucent neon panels. */
+body[data-style="cyberpunk"][data-cyber-palette="ultraviolet"]{
+  --accent:#CCFF6E;
+  --accent-2:#77FFB7;
+  --line:#8BBA56;
+  --card-shadow:0 0 12px color-mix(in srgb,var(--accent-2) 30%,transparent),0 0 32px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+body[data-style="cyberpunk"] .form-card,
+body[data-style="cyberpunk"] .brief-note,
+body[data-style="cyberpunk"] .book-cover,
+body[data-style="cyberpunk"] .brandbook-facts article,
+body[data-style="cyberpunk"] .mock{
+  background-color:color-mix(in srgb,var(--surface) 72%,transparent);
+  border-color:color-mix(in srgb,var(--accent-2) 82%,transparent);
+  box-shadow:0 0 8px color-mix(in srgb,var(--accent-2) 42%,transparent),0 0 24px color-mix(in srgb,var(--accent-2) 20%,transparent),inset 0 0 20px color-mix(in srgb,var(--accent) 7%,transparent);
+}
+body[data-style="cyberpunk"] .hero h1 [data-bind="name"]{
+  animation:cyber-logo-idle 5s ease-in-out infinite;
+  text-shadow:0 0 10px color-mix(in srgb,var(--accent) 42%,transparent),0 0 30px color-mix(in srgb,var(--accent-2) 24%,transparent);
+}
+body[data-style="cyberpunk"] .mock:hover,
+body[data-style="cyberpunk"] .form-card:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 0 12px color-mix(in srgb,var(--accent) 50%,transparent),0 0 32px color-mix(in srgb,var(--accent-2) 30%,transparent),inset 0 0 24px color-mix(in srgb,var(--accent-2) 10%,transparent);
+}
+@keyframes cyber-logo-idle{
+  0%,100%{filter:drop-shadow(0 0 0 color-mix(in srgb,var(--accent) 0%,transparent));transform:translateY(0)}
+  50%{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 32%,transparent));transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-style="cyberpunk"] .hero h1 [data-bind="name"]{animation:none}
+}
+
+/* Extra cockpit detail: frames, scan IDs, telemetry and non-symmetric layouts. */
+body[data-style="cyberpunk"] .site-header{position:sticky}
+body[data-style="cyberpunk"] .site-header::after{
+  content:"";position:absolute;left:3.5vw;right:3.5vw;bottom:-3px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--accent) 14%,transparent 14% 22%,var(--accent-2) 22% 78%,transparent 78% 86%,var(--accent) 86%,transparent);
+  filter:drop-shadow(0 0 5px var(--accent-2));opacity:.8;
+}
+body[data-style="cyberpunk"] .builder-section{position:relative;isolation:isolate}
+body[data-style="cyberpunk"] .builder-section::before{
+  content:"MW / SYSTEM ONLINE";position:absolute;z-index:-1;right:4vw;top:4rem;color:var(--accent-2);
+  font:700 .62rem/1 var(--body-font);letter-spacing:.2em;opacity:.38;writing-mode:vertical-rl;
+}
+body[data-style="cyberpunk"] .hero-art::before{
+  content:"07 / MW";position:absolute;top:8%;right:-3.6rem;padding:.35rem .55rem;
+  border-block:1px solid var(--accent);color:var(--accent);font:700 .6rem var(--body-font);letter-spacing:.15em;
+  transform:rotate(90deg);text-shadow:0 0 9px var(--accent);
+}
+body[data-style="cyberpunk"] .hero-art::after{
+  content:"";position:absolute;inset:43% -12%;height:1px;background:var(--accent-2);
+  box-shadow:0 0 12px var(--accent-2);transform:rotate(-27deg);opacity:.55;
+}
+body[data-style="cyberpunk"] .mock{isolation:isolate}
+body[data-style="cyberpunk"] .mock-top{border-bottom:1px solid color-mix(in srgb,var(--accent-2) 45%,transparent);padding-bottom:.65rem}
+body[data-style="cyberpunk"] .mock-top::after{
+  content:"";width:2.6rem;height:.45rem;margin-left:auto;align-self:center;
+  background:repeating-linear-gradient(110deg,var(--accent-2) 0 3px,transparent 3px 7px);opacity:.7;
+}
+body[data-style="cyberpunk"] .mock-copy{max-width:88%}
+body[data-style="cyberpunk"] .mock-copy h3{text-transform:uppercase;line-height:.88}
+body[data-style="cyberpunk"] .mock-copy p:last-child{max-width:26ch}
+body[data-style="cyberpunk"] .mock-bottom,
+body[data-style="cyberpunk"] .social-bottom{border-top:1px solid color-mix(in srgb,var(--accent-2) 38%,transparent);padding-top:.65rem}
+body[data-style="cyberpunk"] .social-symbol{font-size:3.8rem;line-height:.7;filter:drop-shadow(0 0 9px var(--accent))}
+body[data-style="cyberpunk"] .cyber-hud-tag{
+  position:absolute;z-index:2;top:3.7rem;right:1.4rem;color:var(--accent-2);font:700 .54rem/1.2 var(--body-font);
+  letter-spacing:.1em;writing-mode:vertical-rl;text-shadow:0 0 8px var(--accent-2);opacity:.8;pointer-events:none;
+}
+body[data-style="cyberpunk"] .cyber-signal-stack{
+  position:absolute;z-index:2;right:1.2rem;top:38%;display:flex;width:3rem;height:4.4rem;flex-direction:column;
+  justify-content:center;gap:.27rem;opacity:.66;pointer-events:none;
+}
+body[data-style="cyberpunk"] .cyber-signal-stack i{
+  display:block;width:var(--signal-level);height:2px;margin-left:auto;background:var(--accent);
+  box-shadow:0 0 6px var(--accent);animation:cyber-data-tick 2.8s ease-in-out var(--signal-delay) infinite alternate;
+}
+
+/* Transmission: an editorial diagonal with a loud vertical signal rail. */
+body[data-style="cyberpunk"] .mockups[data-layout="transmission"] .poster{
+  background-image:linear-gradient(145deg,transparent 0 44%,color-mix(in srgb,var(--accent) 13%,transparent) 44.2% 45%,transparent 45.2%),radial-gradient(circle at 85% 18%,color-mix(in srgb,var(--accent-2) 20%,transparent),transparent 36%);
+}
+body[data-style="cyberpunk"] .mockups[data-layout="transmission"] .poster::before{
+  top:24%;right:auto;left:0;width:6px;height:54%;
+  background:repeating-linear-gradient(180deg,var(--accent-2) 0 10px,transparent 10px 16px);
+}
+body[data-style="cyberpunk"] .mockups[data-layout="transmission"] .poster .mock-copy{padding-left:1.1rem;border-left:1px solid var(--accent)}
+body[data-style="cyberpunk"] .mockups[data-layout="transmission"] .social-card .mock-copy{margin:2rem 0 1rem auto;text-align:right}
+body[data-style="cyberpunk"] .mockups[data-layout="transmission"] .social-card .mock-copy p:last-child{margin-left:auto}
+body[data-style="cyberpunk"] .mockups[data-layout="transmission"] .social-symbol{align-self:flex-start}
+
+/* Glitch grid: divided cells, bracket marks and offset, poster-style hierarchy. */
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .mock{
+  background-size:100% 100%,100% 100%;
+  background-position:center;
+  background-color:var(--surface);
+}
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .poster .mock-copy{
+  width:78%;margin:auto 0;padding:.8rem;border-left:4px solid var(--accent);border-top:1px solid var(--accent-2);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent-2) 9%,transparent),transparent);
+}
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .social-card .mock-copy{
+  width:88%;margin:auto 0;padding:1rem 0 1rem 1rem;border-left:1px solid var(--accent-2);
+}
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .mock-top::before{
+  content:"[ REC ]";color:var(--accent);font:800 .6rem var(--body-font);letter-spacing:.1em;
+  animation:cyber-rec-blink 1.8s steps(2,end) infinite;
+}
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .mock-bottom,
+body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .social-bottom{border-top-style:dashed}
+
+/* Sharper HUD framing for the generated brandbook spread. */
+body[data-style="cyberpunk"] .book-cover{isolation:isolate;background-image:linear-gradient(120deg,color-mix(in srgb,var(--accent-2) 8%,var(--surface-2)),var(--surface) 58%,color-mix(in srgb,var(--accent) 10%,var(--surface)))}
+body[data-style="cyberpunk"] .book-cover::before{
+  content:"";position:absolute;z-index:0;inset:1rem;border:1px solid color-mix(in srgb,var(--accent-2) 45%,transparent);
+  clip-path:polygon(0 0,22% 0,22% 2px,2px 2px,2px 22%,0 22%,0 0,100% 0,100% 22%,calc(100% - 2px) 22%,calc(100% - 2px) 2px,78% 2px,78% 0,100% 0,100% 100%,78% 100%,78% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 78%,100% 78%,100% 100%,0 100%,0 78%,2px 78%,2px calc(100% - 2px),22% calc(100% - 2px),22% 100%,0 100%);
+  pointer-events:none;
+}
+body[data-style="cyberpunk"] .book-cover::after{
+  content:"IDENTITY / TRANSMISSION / 2077";position:absolute;z-index:0;right:1.2rem;top:1.5rem;color:var(--accent-2);
+  font:700 .56rem var(--body-font);letter-spacing:.16em;writing-mode:vertical-rl;opacity:.72;
+}
+body[data-style="cyberpunk"] .book-cover h3,
+body[data-style="cyberpunk"] .book-cover>p{z-index:1}
+body[data-style="cyberpunk"] .cover-mark{z-index:0;color:var(--accent);text-shadow:0 0 34px color-mix(in srgb,var(--accent) 60%,transparent)}
+body[data-style="cyberpunk"] .brandbook-facts article{position:relative;overflow:hidden}
+body[data-style="cyberpunk"] .brandbook-facts article::before{
+  content:"";position:absolute;top:0;left:0;width:45%;height:5px;
+  background:repeating-linear-gradient(110deg,var(--accent-2) 0 6px,transparent 6px 10px);opacity:.86;
+}
+body[data-style="cyberpunk"] .brandbook-facts article:nth-child(2)::before{background:repeating-linear-gradient(110deg,var(--accent) 0 6px,transparent 6px 10px)}
+body[data-style="cyberpunk"] .brandbook-facts article:nth-child(3)::before{width:70%}
+
+@keyframes cyber-data-tick{from{opacity:.28;transform:scaleX(.65);transform-origin:right}to{opacity:1;transform:scaleX(1);transform-origin:right}}
+@keyframes cyber-rec-blink{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){body[data-style="cyberpunk"] .cyber-signal-stack i,body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .mock-top::before{animation:none!important}}
+@media print{
+  body[data-style="cyberpunk"] .cyber-signal-stack i,
+  body[data-style="cyberpunk"] .mockups[data-layout="glitch-grid"] .mock-top::before{animation:none!important}
+  body[data-style="cyberpunk"] .cyber-hud-tag{opacity:.8}
+}
+
+/* Animated orbital monogram from the cyberpunk hero mark. */
+body[data-style="cyberpunk"] .hero-art{isolation:isolate}
+body[data-style="cyberpunk"] .hero-art span{
+  position:relative;z-index:1;
+  animation:cyber-monogram-pulse 3.6s ease-in-out infinite;
+  text-shadow:0 0 10px color-mix(in srgb,var(--accent) 48%,transparent),0 0 30px color-mix(in srgb,var(--accent-2) 35%,transparent);
+}
+body[data-style="cyberpunk"] .hero-art i{
+  transform-origin:center;
+  animation:cyber-orbit-spin 12s linear infinite;
+  box-shadow:0 0 8px color-mix(in srgb,var(--accent) 30%,transparent);
+}
+body[data-style="cyberpunk"] .hero-art i:nth-child(2){animation-duration:17s;animation-direction:reverse}
+body[data-style="cyberpunk"] .hero-art i:nth-child(3){animation-duration:22s}
+@keyframes cyber-orbit-spin{
+  from{transform:rotate(0deg) scaleX(.46)}
+  to{transform:rotate(360deg) scaleX(.46)}
+}
+@keyframes cyber-monogram-pulse{
+  0%,100%{transform:scale(1);filter:brightness(1)}
+  50%{transform:scale(1.07);filter:brightness(1.28)}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-style="cyberpunk"] .hero-art span,
+  body[data-style="cyberpunk"] .hero-art i{animation:none!important}
+}
