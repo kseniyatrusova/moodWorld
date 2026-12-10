@@ -20,6 +20,13 @@ body[data-style="neo"] .form-card input,body[data-style="neo"] .form-card select
   font-weight:400 700;
   font-display:swap;
 }
+@font-face {
+  font-family: "Disket Mono";
+  src: url("../../assets/fonts/neo/Disket-Mono-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
 
 /* Full-width raised treatment on Neo action buttons. */
 body[data-style="neo"] .form-card>.button{
