@@ -1,8 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&display=swap");
+
 /* Neomorphism starter placeholder. Participant 2 can replace or extend these rules. */
 body[data-style="neo"]{--radius:1.5rem;--card-radius:1.5rem;--control-radius:1rem;--shadow-a:rgba(71,78,104,.16);--card-shadow:9px 9px 20px rgba(71,78,104,.16),-9px -9px 20px rgba(255,255,255,.78)}
 body[data-style="neo"] .form-card,body[data-style="neo"] .mock,body[data-style="neo"] .brandbook-facts article{border-color:transparent}
 body[data-style="neo"] .hero-art{border:0;box-shadow:10px 10px 24px rgba(71,78,104,.15),-10px -10px 24px rgba(255,255,255,.82)}
 body[data-style="neo"] .form-card input,body[data-style="neo"] .form-card select,body[data-style="neo"] .form-card textarea{box-shadow:inset 4px 4px 8px rgba(71,78,104,.14),inset -4px -4px 8px rgba(255,255,255,.8)}
+
+@font-face{
+  font-family:"Seymour One";
+  src:url("../../assets/fonts/neo/SeymourOne-Regular.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Pixelify Sans";
+  src:url("../../assets/fonts/neo/PixelifySans-VariableFont_wght.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+}
+
+/* Full-width raised treatment on Neo action buttons. */
+body[data-style="neo"] .form-card>.button{
+  display:flex;
+  width:100%;
+  min-height:3rem;
+  justify-content:center;
+  border:0;
+  border-radius:var(--card-radius,1.5rem);
+  box-shadow:6px 6px 12px rgba(71,78,104,.18),-6px -6px 12px rgba(255,255,255,.82);
+}
+body[data-style="neo"] .form-card>.button:hover,
+body[data-style="neo"] .form-card>.button:focus-visible{
+  box-shadow:inset 4px 4px 8px rgba(71,78,104,.17),inset -4px -4px 8px rgba(255,255,255,.85);
+  transform:translateY(0);
+}
+
+/* A pointer-tilted 3D moodWorld mark, built around the existing mW hero text. */
+body[data-style="neo"] .hero-art{
+  isolation:isolate;
+  transform-style:preserve-3d;
+  transform:perspective(900px) rotateX(var(--neo-tilt-x,0deg)) rotateY(var(--neo-tilt-y,0deg)) rotateZ(-8deg);
+  border-radius:32%;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 92%,white),var(--surface-2));
+  box-shadow:12px 12px 25px rgba(71,78,104,.2),-12px -12px 25px rgba(255,255,255,.84),inset 1px 1px 2px rgba(255,255,255,.9),inset -1px -1px 2px rgba(71,78,104,.14);
+  animation:neo-mw-float 5s ease-in-out infinite;
+  transition:transform 180ms ease-out,box-shadow 300ms ease;
+}
+body[data-style="neo"] .hero-art::before,
+body[data-style="neo"] .hero-art::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  border-radius:50%;
+  transform-style:preserve-3d;
+}
+body[data-style="neo"] .hero-art::before{
+  inset:9%;
+  z-index:-1;
+  transform:translateZ(-26px);
+  border:1px solid color-mix(in srgb,var(--accent) 46%,transparent);
+  box-shadow:inset 5px 5px 12px rgba(71,78,104,.12),inset -5px -5px 12px rgba(255,255,255,.75),0 0 20px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+body[data-style="neo"] .hero-art::after{
+  inset:-8%;
+  z-index:-2;
+  transform:rotateX(68deg) translateZ(-44px);
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  box-shadow:0 10px 18px rgba(71,78,104,.12),0 -8px 16px rgba(255,255,255,.65);
+}
+body[data-style="neo"] .hero-art>span{
+  position:relative;
+  z-index:2;
+  transform:translateZ(64px);
+  color:var(--accent);
+  text-shadow:0 2px 0 rgba(255,255,255,.75),0 8px 18px rgba(71,78,104,.22);
+}
+body[data-style="neo"] .hero-art>i{border-color:color-mix(in srgb,var(--accent) 38%,transparent);transform:translateZ(18px) rotate(32deg) scaleX(.46)}
+body[data-style="neo"] .hero-art>i:nth-child(2){transform:translateZ(32px) rotate(-32deg) scaleX(.46)}
+body[data-style="neo"] .hero-art>i:nth-child(3){transform:translateZ(10px) rotate(90deg) scaleX(.46)}
+@keyframes neo-mw-float{50%{translate:0 -8px}}
+body[data-style="neo"] .hero-art:hover{box-shadow:15px 18px 32px rgba(71,78,104,.23),-14px -14px 29px rgba(255,255,255,.9),inset 1px 1px 2px rgba(255,255,255,.9)}
+@media(prefers-reduced-motion:reduce){body[data-style="neo"] .hero-art{animation:none;transition:none}}
 
 /* Neomorphism needs its relief in print too; the shared print rules are flatter. */
 @media print{
@@ -17,4 +97,328 @@ body[data-style="neo"] .form-card input,body[data-style="neo"] .form-card select
   body[data-style="neo"] .book-cover{background:var(--surface-2)!important}
   body[data-style="neo"] .social-card{background:var(--surface-2)!important}
   body[data-style="neo"] .cover-mark{opacity:.14!important}
+}
+
+
+/* ==========================================================
+   NEO / CARD MORPH
+   Перенесённый эффект из NEED_FOR, адаптированный под разметку moodWorld.
+   Работает только с карточками большого блока «Стиль в разных форматах».
+   ========================================================== */
+
+body[data-style="neo"] #mockups .mockups-large > .mock {
+  aspect-ratio: 1;
+  min-height: 0;
+  border-radius: var(--card-radius, 1.5rem);
+  overflow: hidden;
+  transform: translateZ(0);
+  transition:
+    aspect-ratio 700ms cubic-bezier(.2, .75, .25, 1),
+    border-radius 700ms cubic-bezier(.2, .75, .25, 1),
+    box-shadow 700ms cubic-bezier(.2, .75, .25, 1),
+    transform 700ms cubic-bezier(.2, .75, .25, 1),
+    padding 700ms cubic-bezier(.2, .75, .25, 1);
+}
+
+body[data-style="neo"] #mockups .mockups-large > .mock.poster:hover,
+body[data-style="neo"] #mockups .mockups-large > .mock.poster:focus-within {
+  border-radius: 50%;
+  transform: scale(.975);
+  box-shadow:
+    15px 15px 30px color-mix(in srgb, var(--shadow-a) 100%, transparent),
+    -15px -15px 30px color-mix(in srgb, var(--shadow-b) 100%, transparent),
+    inset 2px 2px 5px color-mix(in srgb, var(--shadow-a) 55%, transparent),
+    inset -2px -2px 5px color-mix(in srgb, var(--shadow-b) 55%, transparent);
+}
+
+body[data-style="neo"] #mockups .mockups-large > .mock.social-card:hover,
+body[data-style="neo"] #mockups .mockups-large > .mock.social-card:focus-within {
+  border-radius: 50%;
+  transform: scale(.975);
+  padding: clamp(12px, 1.6vw, 18px);
+  box-shadow:
+    15px 15px 30px color-mix(in srgb, var(--shadow-a) 100%, transparent),
+    -15px -15px 30px color-mix(in srgb, var(--shadow-b) 100%, transparent),
+    inset 2px 2px 5px color-mix(in srgb, var(--shadow-a) 55%, transparent),
+    inset -2px -2px 5px color-mix(in srgb, var(--shadow-b) 55%, transparent);
+}
+
+body[data-style="neo"] #mockups .mockups-large > .mock > * {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  min-width: 0;
+  transition:
+    transform 700ms cubic-bezier(.2, .75, .25, 1),
+    opacity 250ms ease;
+}
+
+body[data-style="neo"] #mockups .mockups-large > .mock.social-card:hover > *,
+body[data-style="neo"] #mockups .mockups-large > .mock.social-card:focus-within > * {
+  opacity: 1;
+  transform: scale(.88);
+}
+
+body[data-style="neo"] #mockups .mockups-large > .mock h3,
+body[data-style="neo"] #mockups .mockups-large > .mock p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* На устройствах без наведения карточки остаются прямоугольными. */
+@media (hover: none) {
+  body[data-style="neo"] #mockups .mockups-large > .mock:hover {
+    border-radius: var(--card-radius, 1.5rem);
+    transform: none;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    box-shadow: var(--card-shadow);
+  }
+
+  body[data-style="neo"] #mockups .mockups-large > .mock:hover > * {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="neo"] #mockups .mockups-large > .mock,
+  body[data-style="neo"] #mockups .mockups-large > .mock > * {
+    transition: none;
+  }
+}
+
+@media print {
+  body[data-style="neo"] #mockups .mockups-large > .mock {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--card-radius, 1.5rem);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* Touchable, embossed fingerprint medallions inside the Neo showcase cards. */
+body[data-style="neo"] #mockup-previews > .mock > .neo-fingerprint{
+  position:absolute;
+  z-index:4;
+  right:clamp(1rem,2vw,1.6rem);
+  bottom:clamp(1rem,2vw,1.6rem);
+  display:grid;
+  width:clamp(4.75rem,8vw,6.5rem);
+  aspect-ratio:1;
+  place-items:center;
+  padding:1rem;
+  border:1px solid color-mix(in srgb,var(--text) 8%,transparent);
+  border-radius:50%;
+  color:var(--muted);
+  background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--surface) 85%,white),var(--surface) 68%);
+  box-shadow:8px 8px 17px color-mix(in srgb,var(--text) 18%,transparent),-8px -8px 17px color-mix(in srgb,white 76%,var(--surface)),inset 1px 1px 2px rgba(255,255,255,.75),inset -1px -1px 2px color-mix(in srgb,var(--text) 10%,transparent);
+  cursor:pointer;
+  transition:box-shadow 220ms ease,transform 220ms ease,color 220ms ease;
+}
+body[data-style="neo"] #mockup-previews > .mock > .neo-fingerprint svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  transform:translateZ(16px);
+  filter:drop-shadow(1px 1px 1px rgba(255,255,255,.72)) drop-shadow(-1px -1px 1px color-mix(in srgb,var(--text) 24%,transparent));
+}
+body[data-style="neo"] .neo-fingerprint .fingerprint-ridge{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:3.4;
+  stroke-linecap:round;
+  opacity:.78;
+}
+body[data-style="neo"] #mockup-previews > .mock > .neo-fingerprint:hover,
+body[data-style="neo"] #mockup-previews > .mock > .neo-fingerprint:focus-visible{
+  color:var(--accent);
+  transform:translateZ(22px) scale(1.04);
+  box-shadow:10px 10px 20px color-mix(in srgb,var(--text) 18%,transparent),-10px -10px 20px color-mix(in srgb,white 82%,var(--surface)),inset 1px 1px 2px rgba(255,255,255,.8);
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+body[data-style="neo"] #mockup-previews > .mock > .neo-fingerprint[aria-pressed="true"]{
+  color:var(--accent);
+  transform:translateZ(10px) scale(.96);
+  background:radial-gradient(circle at 68% 72%,color-mix(in srgb,var(--surface) 82%,var(--text)),var(--surface) 70%);
+  box-shadow:inset 7px 7px 15px color-mix(in srgb,var(--text) 20%,transparent),inset -7px -7px 15px color-mix(in srgb,white 78%,var(--surface));
+}
+body[data-style="neo"] #mockup-previews > .mock:focus-within > .neo-fingerprint{transform:translateZ(18px) scale(.92)}
+@media print{body[data-style="neo"] .neo-fingerprint{display:none!important}}
+@media(prefers-reduced-motion:reduce){body[data-style="neo"] .neo-fingerprint{transition:none!important}}
+
+
+/* Neo composition: floating = full-width horizontal cards stacked vertically. */
+body[data-style="neo"] .mockups[data-layout="floating"]{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:clamp(1rem,2.5vw,2rem);
+}
+body[data-style="neo"] .mockups[data-layout="floating"] > .mock{
+  width:100%;
+  max-width:none;
+  aspect-ratio: 16 / 5;
+  min-height:clamp(170px,22vw,260px);
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  padding:clamp(1.1rem,3vw,2.2rem);
+}
+body[data-style="neo"] .mockups[data-layout="floating"] > .mock .mock-copy{
+  margin:auto 0;
+  transform:none;
+}
+body[data-style="neo"] .mockups[data-layout="floating"] > .mock .mock-copy h3{
+  font-size:clamp(1.8rem,5vw,3.8rem);
+}
+@media(max-width:600px){
+  body[data-style="neo"] .mockups[data-layout="floating"] > .mock{
+    aspect-ratio: 5 / 3;
+    min-height:180px;
+  }
+}
+
+/* Fingerprint controls live only inside the two constructor preview cards. */
+body[data-style="neo"] #mockup-previews > .mock > .neo-fingerprint{
+  position:absolute;
+  z-index:4;
+  right:clamp(1rem,2vw,1.6rem);
+  bottom:clamp(1rem,2vw,1.6rem);
+}
+body[data-style="neo"] #mockup-previews[data-layout="floating"] > .mock > .neo-fingerprint{
+  right:clamp(1.2rem,3vw,2.2rem);
+  bottom:clamp(1.1rem,3vw,2.2rem);
+  width:clamp(3.5rem,6vw,5rem);
+}
+body[data-style="neo"] #mockup-previews[data-layout="floating"] > .mock .mock-copy{
+  max-width:calc(100% - 5.5rem);
+}
+
+/* Section 03 stays in its own soft-grid composition regardless of the builder choice. */
+body[data-style="neo"] #mockups .mockups-large{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:clamp(1rem,2.2vw,2rem);
+}
+body[data-style="neo"] #mockups .mockups-large > .mock{
+  width:auto;
+  max-width:none;
+  min-width:0;
+  aspect-ratio:4 / 5;
+  min-height:300px;
+  border-radius:calc(var(--card-radius,1.5rem) * 2);
+}
+body[data-style="neo"] #mockups .mockups-large > .mock .mock-copy{
+  margin:auto 0;
+  transform:translateY(-.5rem);
+}
+@media(max-width:620px){
+  body[data-style="neo"] #mockups .mockups-large{grid-template-columns:1fr}
+}
+
+/* Liquid-glass / 3D glass treatment for ordinary text-label buttons only. */
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint){
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,white 58%,var(--accent) 18%);
+  border-radius:999px;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--surface) 66%,white 34%) 0%,
+    color-mix(in srgb,var(--surface-2) 76%,white 24%) 46%,
+    color-mix(in srgb,var(--accent) 16%,var(--surface)) 100%);
+  color:var(--text);
+  backdrop-filter:blur(14px) saturate(145%);
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  box-shadow:7px 8px 16px color-mix(in srgb,var(--text) 17%,transparent),
+    -6px -6px 15px color-mix(in srgb,white 76%,var(--surface)),
+    inset 1px 1px 1px rgba(255,255,255,.92),
+    inset -1px -1px 2px color-mix(in srgb,var(--text) 10%,transparent);
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+  transition:transform .22s ease,box-shadow .25s ease,filter .22s ease,background .25s ease;
+}
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint)::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:1px 1px 48%;
+  border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.08));
+  pointer-events:none;
+}
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint):hover,
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint):focus-visible{
+  transform:translateY(-3px);
+  filter:brightness(1.04) saturate(1.08);
+  box-shadow:9px 11px 20px color-mix(in srgb,var(--text) 19%,transparent),
+    -8px -8px 17px color-mix(in srgb,white 82%,var(--surface)),
+    inset 1px 1px 1px rgba(255,255,255,.96),
+    inset -1px -1px 2px color-mix(in srgb,var(--text) 9%,transparent);
+}
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint):active{
+  transform:translateY(0) scale(.985);
+  box-shadow:inset 4px 4px 8px color-mix(in srgb,var(--text) 16%,transparent),
+    inset -4px -4px 8px color-mix(in srgb,white 76%,var(--surface));
+}
+
+
+/* Revision: section 03 cards are true squares, so hover-rounding becomes circular. */
+body[data-style="neo"] #mockups .mockups-large > .mock{
+  aspect-ratio:1 / 1;
+  min-height:0;
+  height:auto;
+}
+body[data-style="neo"] #mockups .mockups-large > .mock:hover,
+body[data-style="neo"] #mockups .mockups-large > .mock:focus-within{
+  border-radius:50%;
+}
+
+/* Liquid-glass lens refinement for text buttons: layered bevel, rim and optical sheen. */
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint){
+  border:1px solid rgba(255,255,255,.72);
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.78),transparent 42%),
+    linear-gradient(145deg,
+      color-mix(in srgb,var(--surface) 58%,white 42%),
+      color-mix(in srgb,var(--surface-2) 72%,white 28%) 48%,
+      color-mix(in srgb,var(--accent) 13%,var(--surface)) 100%);
+  box-shadow:
+    inset 2px -2px 1px -1px rgba(255,255,255,.96),
+    inset -2px 2px 1px -1px rgba(255,255,255,.92),
+    inset 6px -6px 1px -6px rgba(255,255,255,.62),
+    inset -6px 6px 1px -6px rgba(255,255,255,.58),
+    inset 0 0 2px rgba(20,25,35,.18),
+    0 4px 8px rgba(20,25,35,.14),
+    0 10px 20px color-mix(in srgb,var(--text) 13%,transparent);
+  backdrop-filter:blur(3px) saturate(155%);
+  -webkit-backdrop-filter:blur(3px) saturate(155%);
+}
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint)::before{
+  inset:2px 2px 42%;
+  border:1px solid rgba(255,255,255,.38);
+  background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.08) 58%,rgba(255,255,255,.18));
+  filter:blur(.35px);
+}
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint)::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-3px;
+  border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.6),transparent 28%,transparent 68%,rgba(255,255,255,.42));
+  filter:blur(5px);
+  opacity:.72;
+  pointer-events:none;
+}
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint):hover,
+body[data-style="neo"] .button:not(#reset-button):not(.neo-fingerprint):focus-visible{
+  box-shadow:
+    inset 2px -2px 1px -1px rgba(255,255,255,.98),
+    inset -2px 2px 1px -1px rgba(255,255,255,.95),
+    inset 6px -6px 1px -6px rgba(255,255,255,.68),
+    inset -6px 6px 1px -6px rgba(255,255,255,.62),
+    inset 0 0 2px rgba(20,25,35,.16),
+    0 6px 10px rgba(20,25,35,.15),
+    0 14px 24px color-mix(in srgb,var(--text) 16%,transparent);
 }
